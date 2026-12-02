@@ -54,8 +54,8 @@ function discoverJobs(inputRoot: string, outputRoot: string): CubeJob[] {
 }
 
 function main(): void {
-  const inputRoot = process.argv[2] ?? '/input';
-  const outputRoot = process.argv[3] ?? '/output';
+  const inputRoot = process.env.MAKEFUN_INPUT_DIR ?? process.argv[2] ?? '/input';
+  const outputRoot = process.env.MAKEFUN_OUTPUT_DIR ?? process.argv[3] ?? '/output';
 
   const jobs = discoverJobs(inputRoot, outputRoot);
   if (jobs.length === 0) return;
